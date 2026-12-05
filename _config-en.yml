@@ -23,7 +23,7 @@ pretty_urls:
 
 # Directory
 source_dir: source-en  # 英文网站资源文件夹
-public_dir: public/en  # 英文静态网站文件夹
+public_dir: public-en  # 英文静态网站文件夹
 tag_dir: tags
 archive_dir: archives
 category_dir: categories
@@ -176,7 +176,7 @@ markdown:
         level: [1,2,3,4]
         uniqueSlugStartIndex: 1
         tabIndex: "-1"
-        permalink: true
+        permalink: false
         permalinkClass: 'header-anchor'
         permalinkSpace: true
         permalinkSymbol: '⚓︎'
@@ -249,3 +249,6 @@ sitemap:
 
 baidusitemap:
   path: baidusitemap.xml
+
+# 压缩插件
+all_minifier: false

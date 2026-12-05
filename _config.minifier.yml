@@ -1,0 +1,30 @@
+all_minifier: true
+
+html_minifier:
+  enable: true
+  ignore_error: false
+  silent: false
+  exclude:
+
+css_minifier:
+  enable: true
+  silent: false
+  exclude: 
+    - '*.min.css'
+
+js_minifier:
+  enable: true
+  mangle: true  # 混淆变量名
+  silent: false
+  exclude: 
+    - '*.min.js'
+
+image_minifier:
+  enable: true
+  interlaced: false  # gif 隔行扫描
+  multipass: false
+  optimizationLevel: 6  # 优化级别
+  pngquant: true
+  progressive: true  # jpg 渐进式加载
+  silent: false
+  exclude:

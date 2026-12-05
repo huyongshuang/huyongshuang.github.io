@@ -1,7 +1,1 @@
-hexo.extend.tag.register('color', function (args, content) {
-    const color = args[0] || 'black';
-    const size = args[1] || '';
-    let style = `color: ${color};`;
-    if (size) style += `font-size:${size};`
-    return `<span style="${style}">${content}</span>`;
-}, { ends: true });
+hexo.extend.tag.register("color",function(e,n){var t=e[0]||"black",e=e[1]||"";let o=`color: ${t};`;return e&&(o+=`font-size:${e};`),`<span style="${o}">${n}</span>`},{ends:!0});

@@ -3,17 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "server": "hexo clean && hexo generate && hexo server",
-    "deploy": "hexo clean && hexo generate && hexo deploy",
     "cp-zh": "cp _config-zh.yml _config.yml && cp _config.butterfly-zh.yml _config.butterfly.yml",
     "cp-en": "cp _config-en.yml _config.yml && cp _config.butterfly-en.yml _config.butterfly.yml",
-    "rm": "rm _config.yml _config.butterfly.yml",
+    "rm": "rm _config.yml _config.butterfly.yml _multiconfig.yml",
+    "mv": "mv public-en public/en",
+    "build": "hexo g --config _config.yml,_config.minifier.yml",
     "server-zh": "hexo clean && npm run cp-zh && hexo g && hexo s",
     "server-en": "hexo clean && npm run cp-en && hexo g && hexo s",
-    "server-all": "hexo clean && npm run cp-en && hexo g && npm run cp-zh && hexo g && hexo s",
-    "deploy-zh": "hexo clean && npm run cp-zh && hexo g && hexo d && npm run rm",
-    "deploy-en": "hexo clean && npm run cp-en && hexo g && hexo d && npm run rm",
-    "deploy-all": "hexo clean && npm run cp-en && hexo g && npm run cp-zh && hexo g && hexo d && npm run rm",
+    "server": "hexo clean && npm run cp-en && hexo g && rm db.json && npm run cp-zh && hexo g && npm run mv && hexo s",
+    "server-min": "hexo clean && npm run cp-en && npm run build && rm db.json && npm run cp-zh && npm run build && npm run mv && hexo s",
+    "deploy": "hexo clean && npm run cp-en && npm run build && rm db.json && npm run cp-zh && npm run build && npm run mv && hexo d && npm run rm",
     "push-first": "git init && git add . && git commit -m \"First Commit\" && git branch -M main && git remote add origin https://github.com/huyongshuang/huyongshuang.github.io.git && git push -u origin main",
     "push-first-force": "git init && git add . && git commit -m \"First Commit\" && git branch -M main && git remote add origin https://github.com/huyongshuang/huyongshuang.github.io.git && git push -u origin main --force",
     "push": "git add . && git commit -m \"Blog Update\" && git push",
@@ -25,6 +24,7 @@
   "dependencies": {
     "@renbaoshuo/markdown-it-katex": "^2.0.2",
     "hexo": "^8.0.0",
+    "hexo-all-minifier": "^0.5.7",
     "hexo-deployer-git": "^4.0.0",
     "hexo-filter-nofollow": "^2.0.2",
     "hexo-generator-archive": "^2.0.0",
@@ -48,5 +48,16 @@
     "markdown-it-imsize": "^2.0.1",
     "markdown-it-table-of-contents": "^1.2.0",
     "markdown-it-task-lists": "^2.1.1"
+  },
+  "allowScripts": {
+    "ejs@2.7.4": true,
+    "gifsicle@5.3.0": true,
+    "hexo-util@3.3.0": true,
+    "hexo-util@4.0.0": true,
+    "highlight.js@9.18.5": true,
+    "jpegtran-bin@5.0.2": true,
+    "mozjpeg@7.1.1": true,
+    "optipng-bin@7.0.1": true,
+    "pngquant-bin@6.0.1": true
   }
 }

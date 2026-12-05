@@ -1,4 +1,1 @@
-hexo.extend.tag.register('color', function (args, content) {
-    const color = args[0] || 'black';
-    return `<span style="color: ${color};">${content}</span>`;
-}, { ends: true });
+hexo.extend.tag.register("color",function(e,n){return`<span style="color: ${e[0]||"black"};">${n}</span>`},{ends:!0});
